@@ -6,7 +6,7 @@ Scout Image Studio safely renames physical WordPress image files while keeping g
 
 ## Release
 
-- **Version:** 2.2.12
+- **Version:2.2.13
 - **Author:** Debo Grim
 - **WordPress.org contributor:** angelsrock
 - **License:** GPL-2.0-or-later
@@ -87,7 +87,7 @@ The PHP, CSS, and JavaScript distributed with Scout Image Studio are human-reada
 
 ## Requirements
 
-- WordPress 6.0 or newer
+- WordPress 7.1 or newer
 - PHP 7.4 or newer
 - Permission to modify files in the WordPress uploads directory
 - An OpenAI or Google Gemini API key only when AI naming is used
@@ -120,15 +120,10 @@ Before running large operations, create a current database and uploads backup. T
 
 ## Changelog
 
-### 2.2.12
+### 2.2.13
 
-- Added complete OpenAI and Google Gemini external-service disclosures, including what data is sent and when.
-- Added provider terms and privacy links.
-- Added the public GitHub source repository and development/build information.
-- Replaced compressed JavaScript formatting with human-readable distributed source.
-- Removed WordPress.org directory-only banner artwork from the distributable plugin package.
-- Added an in-product privacy notice to AI & SEO Studio.
-- Preserved all existing AI provider, renaming, and image-processing behavior.
+
+- Updated for WordPress 7.1
 
 ### 2.2.10
 
