@@ -6,7 +6,7 @@ Scout Image Studio safely renames physical WordPress image files while keeping g
 
 ## Release
 
-- **Version:2.2.13
+- **Version:2.2.14
 - **Author:** Debo Grim
 - **WordPress.org contributor:** angelsrock
 - **License:** GPL-2.0-or-later
@@ -120,10 +120,11 @@ Before running large operations, create a current database and uploads backup. T
 
 ## Changelog
 
-### 2.2.13
+### 2.2.14
 
 
-- Updated for WordPress 7.1
+
+- Updated Image
 
 ### 2.2.10
 
