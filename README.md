@@ -1,188 +1,210 @@
-# 🛠 LightMoving UTF8MB4 Converter
+# Scout Image Studio
 
-![Version](https://img.shields.io/badge/version-1.0.24)
-![WordPress](https://img.shields.io/badge/WordPress-7.1-blue)
-![License](https://img.shields.io/badge/license-GPL%20v2-green)
+**AI-powered Media, URL & Metadata Management for WordPress**
 
-Safely scan and convert WordPress database tables to utf8mb4 for emoji and 4-byte Unicode support.
+Scout Image Studio safely renames physical WordPress image files while keeping generated image sizes, attachment records, URLs, post content, and compatible metadata references synchronized.
 
----
+## Release
 
-## 🔍 Overview
+- **Version:** 2.2.12
+- **Author:** Debo Grim
+- **WordPress.org contributor:** angelsrock
+- **License:** GPL-2.0-or-later
 
-LightMoving UTF8MB4 Converter helps modernize older WordPress databases that still use:
+## Features
 
-- latin1
-- utf8
-- legacy collations
-- non-utf8mb4 table structures
+- Safely rename physical image files
+- Rename generated thumbnails and intermediate image sizes
+- Synchronize WordPress attachment metadata and Media Library titles
+- Update image URLs and compatible content references
+- Sequential bulk naming with configurable starting numbers
+- Number formats: `1`, `01`, `001`, and `0001`
+- AI filename suggestions using OpenAI or Google Gemini
+- SEO-guided AI naming with preferred keyword and website context
+- Review and edit all suggested names before applying them
+- Generate another AI idea or clear suggestions without changing files
+- Duplicate filename protection
+- Rename history, undo, and clear history
+- Search, pagination, page-position preservation, and responsive layouts
 
-The plugin scans your WordPress database tables, identifies tables needing conversion, and provides a safe administrator-controlled conversion workflow.
+## Sequential bulk naming
 
----
+1. Select the images to rename.
+2. Enter a shared base name such as `Scout Trails`.
+3. Choose the starting number and number format.
+4. Review the live preview.
+5. Click **Apply Numbered Names** to fill the filename fields.
+6. Review the names and click **Rename Selected Images**.
 
-## ⚡ Features
+Example:
 
-- Database charset and collation scan
-- WordPress table scan using the active table prefix
-- utf8mb4 server capability detection
-- Backup confirmation workflow
-- Required CONVERT confirmation step
-- Individual WordPress table conversion
-- Clean conversion logging
-- Responsive modern admin interface
-- No automatic conversion on activation
-- Direct Tools link from Plugins page
-
----
-
-## 🖥 Designed For
-
-This utility is especially useful for:
-
-- older WordPress websites
-- migrated hosting environments
-- multilingual websites
-- emoji support issues
-- legacy latin1 databases
-- utf8 compatibility upgrades
-- Themify and older builder installs
-
----
-
-## 🔒 Safety First
-
-The plugin intentionally requires:
-
-- administrator access
-- backup confirmation
-- manual CONVERT confirmation
-
-No database conversion occurs automatically on activation.
-
----
-
-## 📦 Installation
-
-1. Upload the plugin to `/wp-content/plugins/`
-2. Activate the plugin
-3. Go to:
-
-```txt
-Tools → LightMoving UTF8MB4 Converter
+```text
+scout-trails-01.jpg
+scout-trails-02.jpg
+scout-trails-03.jpg
 ```
 
-4. Review your database status
-5. Create a complete database backup
-6. Run the conversion workflow
+## AI and SEO naming
 
----
+Scout Image Studio supports optional AI-assisted filename generation through OpenAI and Google Gemini. Images are sent to the selected provider only when an authorized administrator explicitly clicks **Select Name with AI** or **Generate Another Idea**.
 
-## 🔄 Conversion Workflow
+AI suggestions remain editable and are never applied until **Rename Selected Images** is clicked. The plugin can use a preferred SEO phrase as guidance while instructing the provider to keep filenames natural and avoid keyword stuffing.
 
-The plugin:
+## External services and privacy
 
-1. Detects current database charset/collation
-2. Scans WordPress tables using the active prefix
-3. Identifies tables requiring utf8mb4 conversion
-4. Requires administrator confirmation
-5. Converts database defaults
-6. Converts WordPress tables individually
-7. Displays a clean conversion summary log
+Scout Image Studio supports optional AI-assisted filename generation through OpenAI and Google Gemini. Manual and sequential renaming work without either service.
 
----
+No image or media content is sent automatically. A selected image is transmitted only after an authorized administrator explicitly chooses **Select Name with AI** or **Generate Another Idea**.
 
-## 🧠 Example Conversion Queries
+For AI naming, Scout Image Studio sends the selected image itself (base64-encoded), filename-generation instructions, and contextual information used to guide the suggestion. Context can include the attachment title, alt text, parent-post title, preferred SEO phrase, website context, and configured maximum filename length. Requests go directly from the WordPress site to the provider selected by the administrator; Scout does not proxy them through a Scout-operated service.
 
-```sql
-ALTER DATABASE database_name
-CHARACTER SET utf8mb4
-COLLATE utf8mb4_unicode_ci;
-```
+**OpenAI** is used when OpenAI is configured as the provider. The plugin may contact the OpenAI model endpoint when testing the connection and the Responses API when generating a filename suggestion.
 
-```sql
-ALTER TABLE wp_posts
-CONVERT TO CHARACTER SET utf8mb4
-COLLATE utf8mb4_unicode_ci;
-```
+- OpenAI Services Agreement: https://openai.com/policies/services-agreement/
+- OpenAI Privacy Policy: https://openai.com/policies/privacy-policy/
 
----
+**Google Gemini** is used when Gemini is configured as the provider. The plugin may contact the Gemini model endpoint when testing the connection and the Gemini generateContent endpoint when generating a filename suggestion.
 
-## 📸 Screenshots
+- Gemini API Additional Terms of Service: https://ai.google.dev/gemini-api/terms
+- Google Privacy Policy: https://policies.google.com/privacy
 
-### Database Scan
-Review current database charset, collation, and table status.
+API keys remain stored in the site's WordPress options table and are sent only to the selected provider as required to authenticate administrator-requested operations. Site owners are responsible for the provider's applicable account requirements, terms, privacy practices, billing, quotas, and usage policies.
 
-### Safe Conversion Workflow
-Backup confirmation and manual conversion approval.
+## Source code and development
 
-### Conversion Success Summary
-Clean logging and conversion verification after completion.
+The complete public source repository is available at:
+https://github.com/LightMoving/scout-image-studio
 
----
+The PHP, CSS, and JavaScript distributed with Scout Image Studio are human-readable source files. This release does not require a JavaScript or CSS compilation/minification build step to reproduce the distributed assets.
 
-## 📜 Changelog
+## Installation
 
-### 1.0.24
+1. Download the plugin ZIP.
+2. In WordPress, open **Plugins → Add New → Upload Plugin**.
+3. Upload and activate Scout Image Studio.
+4. Open **Media → Scout Image Studio**.
+5. Create a current database and uploads backup before large rename operations.
+
+## Requirements
+
+- WordPress 6.0 or newer
+- PHP 7.4 or newer
+- Permission to modify files in the WordPress uploads directory
+- An OpenAI or Google Gemini API key only when AI naming is used
+
+## Frequently asked questions
+
+### Does Scout Image Studio rename the physical file?
+
+Yes. It renames the physical image and its generated image sizes, then updates the associated WordPress metadata.
+
+### Does it update image URLs and references?
+
+Yes. Scout updates the attachment data and compatible references it can identify. A current backup is still strongly recommended, especially on sites using custom page builders or proprietary storage formats.
+
+### Can a rename be undone?
+
+Yes. Recent rename operations are recorded in the history panel and can be undone.
+
+### Is AI required?
+
+No. Manual naming and sequential bulk naming work without an AI provider or API key.
+
+### When are images sent to an AI provider?
+
+Only after an authorized administrator explicitly requests AI naming.
+
+## Safety
+
+Before running large operations, create a current database and uploads backup. Test the plugin on a small group of images first, especially on sites using custom page builders or plugins that store media URLs in proprietary formats.
+
+## Changelog
+
+### 2.2.12
+
+- Added complete OpenAI and Google Gemini external-service disclosures, including what data is sent and when.
+- Added provider terms and privacy links.
+- Added the public GitHub source repository and development/build information.
+- Replaced compressed JavaScript formatting with human-readable distributed source.
+- Removed WordPress.org directory-only banner artwork from the distributable plugin package.
+- Added an in-product privacy notice to AI & SEO Studio.
+- Preserved all existing AI provider, renaming, and image-processing behavior.
+
+### 2.2.10
+
+- Added a dedicated laptop and tablet layout between desktop and mobile widths.
+- Moves the history panel below the rename workspace earlier to preserve table room.
+- Keeps thumbnail dimensions unchanged while allowing filename columns to resize fluidly.
+- Improved visibility of the Source and New filename columns at intermediate widths.
+
+### 2.2.9
+
+- Aligned the API key and model controls in AI & SEO Studio.
+- Improved responsive behavior across laptop, tablet, and mobile widths.
+- Constrained and balanced AI Studio fields for improved readability.
+- Removed the duplicate filename line beneath each New filename field.
+
+## 2.2.7
+- More resilient OpenAI and Gemini response parsing for AI filenames.
+- Preserves the user's exact scroll position after a rename operation.
+- Clearer recoverable AI error messaging.
+- Dedicated OpenAI and Google Gemini setup workspace
+- Direct links to create provider API keys
+- Secure saved-key replacement behavior
+- Test Connection workflow
+- AI-generated filename suggestions remain reviewable before rename
+- Restored premium primary-action sizing
 
 
+## 2.2.6 — AI Compatibility Engine
+
+- Extracts usable filenames from plain text, JSON, Markdown, quoted text, numbered lists, and explanatory sentences.
+- Preserves each image’s original file extension.
+- Continues processing successful images when another image needs a retry.
+- Adds expandable provider-response diagnostics when extraction fails.
+- Vertically centers the Open AI Studio action.
+- Adds a direct Back to Scout Image Studio button from AI settings.
+- Gives reasoning models a larger visible-output budget and low reasoning effort for filename generation.
+- Retries once when OpenAI reports an incomplete response caused by max output tokens.
+- Reports incomplete provider responses clearly without changing selected assets.
 
 
+## 2.2.5 — Scout Image Studio
 
-- Updated for WordPress 7.1
+- Renamed the product throughout WordPress, PHP, documentation, and plugin metadata to **Scout Image Studio**.
+- Renamed the plugin folder, bootstrap file, admin slugs, and text domain to `scout-image-studio`.
+- Preserved existing settings, AI configuration, rename history, and workflows.
 
-### 1.0.18
-- WordPress 7.1 compatibility
 
-### 1.0.17
-- Updated WordPress.org release
+## 2.2.4 — Friendly AI Refinement
 
-### 1.0.16
-- Updated plugin for WordPress 7.1
+- Adds **Generate Another Idea** after AI suggestions are ready.
+- Adds **Clear Suggestions** without changing files, URLs, or metadata.
+- Uses the success message: **Scout AI has successfully created names for your selected images.**
+- Keeps the original AI action as a clear ready-state indicator until suggestions are cleared.
 
-### 1.0.13
-- Renamed plugin to LightMoving UTF8MB4 Converter for WordPress.org name distinctiveness
-- Updated slug, text domain, headers, and language references
 
-### 1.0.11
-- Added targeted PHPCS documentation around intentional database conversion queries
+## 2.2.3 — Focused Quick Actions
 
-### 1.0.10
-- Added properly placed translator comments for placeholder strings
-- Finalized Plugin Check cleanup
+- Simplified Quick Actions to **Select Name with AI** and **Rename Selected Images**.
+- Removed the redundant AI & SEO Studio button from the action bar.
+- Added a ready-state confirmation after AI suggestions are generated.
+- Increased horizontal padding on the primary rename action.
 
-### 1.0.9
-- Improved WordPress Plugin Check compatibility
-- Removed discouraged set_time_limit usage
-- Added translator comments and database operation documentation
 
-### 1.0.8
-- Restored package from the last confirmed working runtime build
-- Added translation-ready POT language template
-- Added GitHub README.md documentation
-- Improved WordPress.org readme formatting and compatibility
+## 2.2.2 — Quick Actions Polish
 
-### 1.0.4
-- Added direct Tools link on the Plugins page
+- Removed the redundant **Fill Suggested Names** button.
+- Added a focused **Quick Actions** workflow for AI naming, AI & SEO settings, and final renaming.
+- Matched **Rename Selected Images** to the size and styling of **Apply Numbered Names**.
 
-### 1.0.3
-- Added polished success banner
-- Improved conversion log UI
 
-### 1.0.2
-- Fixed stacked conversion notice output
+## 2.2.1 — AI SEO Studio
+- Adds Preferred SEO Phrase guidance for AI filename and URL creation.
+- Adds optional website context and configurable filename length.
+- Uses keywords naturally and avoids keyword stuffing.
+- Saves a reusable SEO profile in Scout AI Studio.
 
-### 1.0.1
-- Improved conversion summary rendering
+## License
 
-### 1.0.0
-- Initial release
-- Database utf8mb4 scanning
-- WordPress table conversion workflow
-- Backup confirmation system
-
----
-
-## ⚖ License
-
-GPL v2 or later
+GPL-2.0-or-later
