@@ -113,9 +113,17 @@ Before running large operations, create a current database and uploads backup. T
 
 ## Changelog
 
-### 2.2.16
+### 2.2.17 
+
+- Change: Responsiveness & Compatibility
+
+### 2.2.16 
 
 - Updated Features
+
+### 2.2.15
+
+- Performance Upgrades
 
 ### 2.2.10
 

@@ -4,7 +4,7 @@ Tags: media, images, rename, ai, seo
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.2.16
+Stable tag: 2.2.17
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -94,20 +94,24 @@ Only after an authorized administrator explicitly requests AI naming.
 
 == Changelog ==
 
+= 2.2.17 =
 
-
-
+* Change: Responsiveness & Compatibility
 
 = 2.2.16 =
+
 * Updated Features
 
 = 2.2.15 =
+
 * Performance Upgrades
 
 = 2.2.14 =
+
 * Updated Image
 
 = 2.2.13 =
+
 * Updated for WordPress 7.1
 
 = 2.2.12 =
