@@ -112,8 +112,8 @@ Only after an authorized administrator explicitly requests AI naming.
 Before running large operations, create a current database and uploads backup. Test the plugin on a small group of images first, especially on sites using custom page builders or plugins that store media URLs in proprietary formats.
 
 ## Changelog
-### 2.2.18 
-- Fix changelog on both readme’s
+### 2.2.19 
+- Update Icon Image
 
 ### 2.2.16 
 - Updated Features
