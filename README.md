@@ -112,28 +112,22 @@ Only after an authorized administrator explicitly requests AI naming.
 Before running large operations, create a current database and uploads backup. Test the plugin on a small group of images first, especially on sites using custom page builders or plugins that store media URLs in proprietary formats.
 
 ## Changelog
-
-### 2.2.17 
-
-- Change: Responsiveness & Compatibility
+### 2.2.18 
+- Fix changelog on both readme’s
 
 ### 2.2.16 
-
 - Updated Features
 
 ### 2.2.15
-
 - Performance Upgrades
 
 ### 2.2.10
-
 - Added a dedicated laptop and tablet layout between desktop and mobile widths.
 - Moves the history panel below the rename workspace earlier to preserve table room.
 - Keeps thumbnail dimensions unchanged while allowing filename columns to resize fluidly.
 - Improved visibility of the Source and New filename columns at intermediate widths.
 
 ### 2.2.9
-
 - Aligned the API key and model controls in AI & SEO Studio.
 - Improved responsive behavior across laptop, tablet, and mobile widths.
 - Constrained and balanced AI Studio fields for improved readability.
@@ -152,7 +146,6 @@ Before running large operations, create a current database and uploads backup. T
 
 
 ## 2.2.6 — AI Compatibility Engine
-
 - Extracts usable filenames from plain text, JSON, Markdown, quoted text, numbered lists, and explanatory sentences.
 - Preserves each image’s original file extension.
 - Continues processing successful images when another image needs a retry.
@@ -165,14 +158,12 @@ Before running large operations, create a current database and uploads backup. T
 
 
 ## 2.2.5 — Scout Image Studio
-
 - Renamed the product throughout WordPress, PHP, documentation, and plugin metadata to **Scout Image Studio**.
 - Renamed the plugin folder, bootstrap file, admin slugs, and text domain to `scout-image-studio`.
 - Preserved existing settings, AI configuration, rename history, and workflows.
 
 
 ## 2.2.4 — Friendly AI Refinement
-
 - Adds **Generate Another Idea** after AI suggestions are ready.
 - Adds **Clear Suggestions** without changing files, URLs, or metadata.
 - Uses the success message: **Scout AI has successfully created names for your selected images.**
@@ -180,7 +171,6 @@ Before running large operations, create a current database and uploads backup. T
 
 
 ## 2.2.3 — Focused Quick Actions
-
 - Simplified Quick Actions to **Select Name with AI** and **Rename Selected Images**.
 - Removed the redundant AI & SEO Studio button from the action bar.
 - Added a ready-state confirmation after AI suggestions are generated.
@@ -188,7 +178,6 @@ Before running large operations, create a current database and uploads backup. T
 
 
 ## 2.2.2 — Quick Actions Polish
-
 - Removed the redundant **Fill Suggested Names** button.
 - Added a focused **Quick Actions** workflow for AI naming, AI & SEO settings, and final renaming.
 - Matched **Rename Selected Images** to the size and styling of **Apply Numbered Names**.
