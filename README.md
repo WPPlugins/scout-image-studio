@@ -80,7 +80,7 @@ The PHP, CSS, and JavaScript distributed with Scout Image Studio are human-reada
 
 ## Requirements
 
-- WordPress 7.1 or newer
+- WordPress 7.1.1 or newer
 - PHP 7.4 or newer
 - Permission to modify files in the WordPress uploads directory
 - An OpenAI or Google Gemini API key only when AI naming is used
@@ -112,8 +112,8 @@ Only after an authorized administrator explicitly requests AI naming.
 Before running large operations, create a current database and uploads backup. Test the plugin on a small group of images first, especially on sites using custom page builders or plugins that store media URLs in proprietary formats.
 
 ## Changelog
-### 2.2.19 
-- Update Icon Image
+### 2.2.20 
+- Updated Wordpress Version
 
 ### 2.2.16 
 - Updated Features
