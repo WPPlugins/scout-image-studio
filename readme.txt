@@ -4,7 +4,7 @@ Tags: media, images, rename, ai, seo
 Requires at least: 6.0
 Tested up to: 7.1.1
 Requires PHP: 7.4
-Stable tag: 2.2.20
+Stable tag: 2.2.21
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -93,6 +93,9 @@ No. Manual naming and sequential bulk naming work without an AI provider or API 
 Only after an authorized administrator explicitly requests AI naming.
 
 == Changelog ==
+= 2.2.21 =
+* Refresh Version for WordPress
+
 = 2.2.20 =
 * Updated Wordpress Version
 
